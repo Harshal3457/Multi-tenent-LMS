@@ -20,6 +20,17 @@ class Settings(BaseSettings):
     SMTP_FROM_NAME: str = "App"
     FRONTEND_URL: str = "http://localhost:5173"
 
+    # Gemini AI Assistant settings
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_FALLBACK_MODEL: str = "gemini-3.1-flash-lite"
+    GEMINI_TIMEOUT_SECONDS: float = 15.0
+
+    CHAT_RATE_LIMIT_REQUESTS: int = 15
+    CHAT_GUEST_RATE_LIMIT_REQUESTS: int = 8
+    CHAT_RATE_LIMIT_WINDOW_SECONDS: int = 60
+    CHAT_MAX_TURNS_PER_CONVERSATION: int = 25
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

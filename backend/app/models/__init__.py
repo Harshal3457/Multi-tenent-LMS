@@ -6,7 +6,7 @@ from app.models.course_teacher import CourseTeacher
 from app.models.enrollment import Enrollment
 from app.models.assessment import Assessment
 from app.models.mark import Mark
-from app.models.course_teacher import CourseTeacher
+from app.models.chat_conversation import ChatConversation
 
 __all__ = [
     "User",
@@ -17,5 +17,5 @@ __all__ = [
     "Enrollment",
     "Assessment",
     "Mark",
-    ""
+    "ChatConversation",
 ]

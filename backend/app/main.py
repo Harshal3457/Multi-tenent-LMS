@@ -95,10 +95,16 @@ app.include_router(
 )
 
 from app.api.v1 import reports
+from app.api.v1 import chat
 
 app.include_router(
     reports.router,
     prefix='/api/v1'
+)
+
+app.include_router(
+    chat.router,
+    prefix="/api/v1",
 )
 
 @app.on_event("startup")

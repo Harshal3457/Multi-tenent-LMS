@@ -17,6 +17,7 @@ import AssessmentsPage from "./AssessmentsPage";
 import MarksPage from "./MarksPage";
 import ReportsPage from "./ReportsPage";
 import CourseAssignmentForm from "../../components/CourseAssignmentForm";
+import CampusChatbot from "../../components/CampusChatbot";
 
 const navigation = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -536,6 +537,13 @@ export default function AdminDashboard({ onLogout }) {
           </footer>
         </main>
       </div>
+
+      <CampusChatbot
+        role="admin"
+        currentPage={activePage}
+        allowedPages={navigation.map((item) => item.name)}
+        onNavigate={setActivePage}
+      />
     </div>
   );
 }

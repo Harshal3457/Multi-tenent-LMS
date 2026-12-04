@@ -13,11 +13,13 @@ oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/api/v1/auth/token"
 )
 
+optional_oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="/api/v1/auth/token",
+    auto_error=False,
+)
 
-def get_current_user(
-    token: Annotated[str, Depends(oauth2_scheme)],
-    db: Annotated[Session, Depends(get_db)],
-) -> User:
+
+def _resolve_user_from_token(token: str, db: Session) -> User:
     credentials_exception = HTTPException(
         status_code=401,
         detail="Could not validate credentials",
@@ -46,6 +48,23 @@ def get_current_user(
         )
 
     return user
+
+
+def get_current_user(
+    token: Annotated[str, Depends(oauth2_scheme)],
+    db: Annotated[Session, Depends(get_db)],
+) -> User:
+    return _resolve_user_from_token(token, db)
+
+
+def get_optional_current_user(
+    token: Annotated[str | None, Depends(optional_oauth2_scheme)],
+    db: Annotated[Session, Depends(get_db)],
+) -> User | None:
+    """Resolve authenticated user when Bearer token is present, or return None for guests."""
+    if not token:
+        return None
+    return _resolve_user_from_token(token, db)
 
 
 def require_roles(*allowed_roles: str):
@@ -81,6 +100,7 @@ def require_roles(*allowed_roles: str):
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
+OptionalCurrentUser = Annotated[User | None, Depends(get_optional_current_user)]
 CurrentAdmin = Annotated[User, Depends(require_roles("admin"))]
 CurrentTeacher = Annotated[User, Depends(require_roles("teacher"))]
 CurrentStudent = Annotated[User, Depends(require_roles("student"))]

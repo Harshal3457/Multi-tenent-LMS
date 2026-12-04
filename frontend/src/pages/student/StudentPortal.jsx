@@ -13,6 +13,7 @@ import DashboardContent from "./components/DashboardContent";
 import StudentProfile from "./components/StudentProfile";
 import StudentSection from "./components/StudentSection";
 import { studentNavigation } from "./studentNavigation";
+import CampusChatbot from "../../components/CampusChatbot";
 
 export default function StudentPortal({ user, onLogout }) {
   const [activePage, setActivePage] = useState("Dashboard");
@@ -233,6 +234,13 @@ export default function StudentPortal({ user, onLogout }) {
           </footer>
         </main>
       </div>
+
+      <CampusChatbot
+        role="student"
+        currentPage={activePage}
+        allowedPages={studentNavigation.map((item) => item.name)}
+        onNavigate={navigateTo}
+      />
     </div>
   );
 }

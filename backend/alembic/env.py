@@ -16,6 +16,7 @@ from app.models import (
     Enrollment,
     Assessment,
     Mark,
+    ChatConversation,
 )
 
 # Alembic Config object

@@ -5,6 +5,7 @@ import {
   ArrowUpRight, CalendarDays, ShieldCheck, CircleHelp, ChevronDown, Clock3,
   RefreshCw, Plus, Pencil, UserPlus, Mail, Phone, CheckCircle2, AlertCircle,
 } from "lucide-react";
+import CampusChatbot from "../../components/CampusChatbot";
 
 export default function LoginPage({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -163,6 +164,8 @@ export default function LoginPage({ onLogin }) {
           </button>
         </form>
       </section>
+
+      <CampusChatbot role="guest" currentPage="Login" allowedPages={[]} />
     </main>
   );
 }

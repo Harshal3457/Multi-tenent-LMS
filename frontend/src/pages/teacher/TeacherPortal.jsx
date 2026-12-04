@@ -14,6 +14,7 @@ import { getMarks, createMark, updateMark } from "../../services/markService";
 import AssignedStudents from "./AssignedStudents";
 import TeacherAssessments from "./TeacherAssessments";
 import TeacherMarksEntry from "./TeacherMarksEntry";
+import CampusChatbot from "../../components/CampusChatbot";
 
 const teacherNavigation = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -741,6 +742,13 @@ export default function TeacherPortal({ user, onLogout }) {
           </footer>
         </main>
       </div>
+
+      <CampusChatbot
+        role="teacher"
+        currentPage={activePage}
+        allowedPages={teacherNavigation.map((item) => item.name)}
+        onNavigate={setActivePage}
+      />
     </div>
   );
 }
